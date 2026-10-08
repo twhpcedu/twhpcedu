@@ -5,6 +5,7 @@ pubDate: 2026-10-01
 author: "臺灣高效能運算教育協會"
 category: "公告"
 featured: true
+draft: true
 image: "/images/News-ACALSim-Platform-Cost.png"
 tags: ["高效能運算", "AI 教育", "ACALSim", "成本揭露"]
 ---

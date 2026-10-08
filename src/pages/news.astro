@@ -6,14 +6,14 @@ import { getCollection } from 'astro:content';
 import PageHero from '../components/PageHero.astro';
 
 // Get all news articles and sort by date (newest first)
-const allNews = await getCollection('news');
+const allNews = await getCollection('news', ({ data }) => !data.draft);
 const sortedNews = allNews.sort((a, b) => new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime());
 
 // Get featured article (first featured article or most recent)
 const featuredArticle = sortedNews.find(article => article.data.featured) || sortedNews[0];
 
 // Get other articles (excluding featured)
-const otherNews = sortedNews.filter(article => article.id !== featuredArticle.id);
+const otherNews = sortedNews.filter(article => article.id !== featuredArticle?.id);
 
 // Format date function
 function formatDate(date: Date): string {

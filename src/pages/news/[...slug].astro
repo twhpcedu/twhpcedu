@@ -6,7 +6,7 @@ import Footer from '../../components/Footer.astro';
 import CostBreakdownChart from '../../components/CostBreakdownChart.astro';
 
 export async function getStaticPaths() {
-  const newsEntries = await getCollection('news');
+  const newsEntries = await getCollection('news', ({ data }) => !data.draft);
   return newsEntries.map(entry => ({
     params: { slug: entry.id },
     props: { entry },
@@ -26,7 +26,7 @@ function formatDate(date: Date): string {
 }
 
 // Get related articles (same category, excluding current)
-const allNews = await getCollection('news');
+const allNews = await getCollection('news', ({ data }) => !data.draft);
 const relatedNews = allNews
   .filter(article => 
     article.data.category === entry.data.category && 

@@ -11,6 +11,7 @@ const newsCollection = defineCollection({
     author: z.string(),
     category: z.enum(['公告', '研究', '教育', '活動']),
     featured: z.boolean().default(false),
+    draft: z.boolean().default(false),
     image: z.string().optional(),
     tags: z.array(z.string()).default([]),
   }),

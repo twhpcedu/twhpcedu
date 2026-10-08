@@ -66,6 +66,10 @@ npm run preview
 
 ## 組件架構
 
+### 公告暫時下架與重新上架
+
+在 `src/content/news/` 的文章 frontmatter 設定 `draft: true`，即可隱藏公告。首頁、消息列表、相關文章與文章網址皆不會產生，文章內容和圖片仍保留。之後將 `draft` 改為 `false` 或移除此欄位，再重新部署即可上架。
+
 ### 可重用組件
 - **Card.astro** - 通用卡片容器，支援響應式內距和文字對齊
 - **IconCard.astro** - 圖示卡片，支援多種尺寸和顏色主題
