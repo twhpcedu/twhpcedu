@@ -1,0 +1,121 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PageHero from '../components/PageHero.astro';
+import { getCollection } from 'astro:content';
+
+const articles = (await getCollection('news', ({ data }) => !data.draft && data.category === '產業趨勢'))
+  .sort((a, b) => new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime());
+
+const topicCards = [
+  {
+    category: '運算趨勢',
+    title: '高效能運算與 AI 基礎建設',
+    description: '整理高效能運算、雲端架構與 AI 訓練所需運算資源等相關議題。',
+    tags: ['HPC', 'AI'],
+  },
+  {
+    category: '系統設計',
+    title: 'AI 晶片與系統設計',
+    description: '關注 AI 晶片架構、軟硬體協同設計與系統最佳化等主題。',
+    tags: ['AI 晶片', '系統'],
+  },
+  {
+    category: '人才與生態',
+    title: '開源生態與人才培育',
+    description: '呈現開源專案、人才培育與產學協作相關的觀察。',
+    tags: ['開源', '教育'],
+  },
+];
+
+function formatDate(date: Date): string {
+  return date.toLocaleDateString('zh-TW', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+}
+---
+
+<Layout
+  title="產業趨勢 | 臺灣高效能運算教育協會"
+  description="掌握高效能運算、AI 晶片設計與開源生態的產業觀察。"
+>
+  <Header />
+  <main class="min-h-screen bg-cream-50">
+    <PageHero
+      title="產業趨勢"
+      subtitle="高效能運算 × AI 晶片設計 × 開源生態"
+    />
+
+    <section class="py-12 md:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="mb-8 text-3xl font-bold text-dark-800">產業觀察</h2>
+
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {articles.length > 0 ? articles.map((article) => (
+            <article class="overflow-hidden rounded-lg bg-white shadow-md transition-shadow hover:shadow-lg">
+              {article.data.image && (
+                <img
+                  src={article.data.image}
+                  alt={article.data.title}
+                  class="h-48 w-full object-cover"
+                  loading="lazy"
+                />
+              )}
+              <div class="p-6">
+                <div class="mb-3 flex items-center gap-3">
+                  <span class="rounded-full bg-brand-light px-3 py-1 text-sm font-medium text-brand-primary">
+                    {article.data.category}
+                  </span>
+                  <time class="ml-auto text-sm text-brand-muted" datetime={article.data.pubDate.toISOString()}>
+                    {formatDate(article.data.pubDate)}
+                  </time>
+                </div>
+                <h3 class="mb-3 text-xl font-bold text-dark-800">
+                  <a href={`/news/${article.id}`} class="transition-colors hover:text-primary-600">
+                    {article.data.title}
+                  </a>
+                </h3>
+                <p class="mb-4 line-clamp-3 text-dark-700">{article.data.description}</p>
+                <div class="flex items-center justify-between">
+                  <span class="text-sm text-brand-muted">By {article.data.author}</span>
+                  <a href={`/news/${article.id}`} class="text-sm font-medium text-primary-600 hover:text-primary-700">
+                    閱讀全文 →
+                  </a>
+                </div>
+                {article.data.tags.length > 0 && (
+                  <div class="mt-4 flex flex-wrap gap-2">
+                    {article.data.tags.slice(0, 3).map((tag) => (
+                      <span class="rounded bg-brand-light px-2 py-1 text-xs text-brand-secondary">#{tag}</span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </article>
+          )) : topicCards.map((card) => (
+            <article class="overflow-hidden rounded-lg bg-white shadow-md">
+              <div class="flex h-48 items-center justify-center bg-gradient-to-br from-orange-100 via-amber-50 to-sky-100 px-8 text-center">
+                <p class="text-lg font-bold text-dark-800">{card.category}</p>
+              </div>
+              <div class="p-6">
+                <div class="mb-3">
+                  <span class="rounded-full bg-brand-light px-3 py-1 text-sm font-medium text-brand-primary">{card.category}</span>
+                </div>
+                <h3 class="mb-3 text-xl font-bold text-dark-800">{card.title}</h3>
+                <p class="mb-4 line-clamp-3 text-dark-700">{card.description}</p>
+                <div class="flex flex-wrap gap-2">
+                  {card.tags.map((tag) => (
+                    <span class="rounded bg-brand-light px-2 py-1 text-xs text-brand-secondary">#{tag}</span>
+                  ))}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
