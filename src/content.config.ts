@@ -9,7 +9,7 @@ const newsCollection = defineCollection({
     description: z.string(),
     pubDate: z.coerce.date(),
     author: z.string(),
-    category: z.enum(['公告', '研究', '教育', '活動']),
+    category: z.enum(['公告', '研究', '教育', '活動', '產業趨勢']),
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
     image: z.string().optional(),
