@@ -3,262 +3,205 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import PageHero from '../components/PageHero.astro';
+import {
+  membershipPlans,
+  membershipSteps,
+  sponsoringMembership,
+} from '../data/membership';
+import { officialLinks } from '../data/siteLinks';
+
+const membershipBenefits = [
+  {
+    title: '專業課程優惠',
+    description: '享所有教育培訓課程會員優惠',
+  },
+  {
+    title: '專業社群網絡',
+    description: '加入專業社群，與業界專家、同儕一同工作或建立聯繫，獲取經驗與知識',
+  },
+  {
+    title: '優先活動參與',
+    description: '享所有研討會、工作坊等活動優先參加權',
+  },
+  {
+    title: '開放研究行政支援',
+    description: '提供完整開放研究行政支援',
+  },
+  {
+    title: '研究合作機會',
+    description: '參與協會研究專案，與學術界和產業界合作',
+  },
+  {
+    title: '專業認證支援',
+    description: '完成課程將可取得業界認可的專業證書',
+  },
+];
 ---
 
-<Layout title="加入會員 | 臺灣高效能運算教育協會">
+<Layout
+  title="加入會員 | 臺灣高效能運算教育協會"
+  description="查看臺灣高效能運算教育協會的會員費用、入會與繳費流程，以及官方 Instagram、Threads 社群連結。"
+>
   <Header />
-  
+
   <main>
-    <PageHero 
+    <PageHero
       title="加入會員"
       subtitle="成為會員，獲取專業資源與學習機會，並與我們一起推動技術創新與人才培育。"
     />
 
-    <!-- Membership Benefits -->
-    <section class="py-16">
-      <div class="container mx-auto px-4">
-        <div class="max-w-6xl mx-auto">
-          <h2 class="text-3xl font-bold text-dark-800 mb-12 text-center">會員權益</h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div class="bg-white rounded-xl shadow-lg p-8 text-center">
-              <div class="w-16 h-16 bg-primary-100 rounded-lg flex items-center justify-center mx-auto mb-6">
-                <svg class="w-8 h-8 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C20.832 18.477 19.246 18 17.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
-                </svg>
-              </div>
-              <h3 class="text-xl font-semibold text-dark-800 mb-4">專業課程優惠</h3>
-              <p class="text-dark-700">享所有教育培訓課程會員優惠</p>
-            </div>
-
-            <div class="bg-white rounded-xl shadow-lg p-8 text-center">
-              <div class="w-16 h-16 bg-primary-100 rounded-lg flex items-center justify-center mx-auto mb-6">
-                <svg class="w-8 h-8 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
-                </svg>
-              </div>
-              <h3 class="text-xl font-semibold text-dark-800 mb-4">專業社群網絡</h3>
-              <p class="text-dark-700">加入專業社群，與業界專家、同儕一同工作或建立聯繫，獲取經驗與知識</p>
-            </div>
-
-            <div class="bg-white rounded-xl shadow-lg p-8 text-center">
-              <div class="w-16 h-16 bg-primary-100 rounded-lg flex items-center justify-center mx-auto mb-6">
-                <svg class="w-8 h-8 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                </svg>
-              </div>
-              <h3 class="text-xl font-semibold text-dark-800 mb-4">優先活動參與</h3>
-              <p class="text-dark-700">享所有研討會、工作坊等活動優先參加權</p>
-            </div>
-
-            <div class="bg-white rounded-xl shadow-lg p-8 text-center">
-              <div class="w-16 h-16 bg-primary-100 rounded-lg flex items-center justify-center mx-auto mb-6">
-                <svg class="w-8 h-8 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-                </svg>
-              </div>
-              <h3 class="text-xl font-semibold text-dark-800 mb-4">開放研究行政支援</h3>
-              <p class="text-dark-700">提供完整開放研究行政支援</p>
-            </div>
-
-            <div class="bg-white rounded-xl shadow-lg p-8 text-center">
-              <div class="w-16 h-16 bg-primary-100 rounded-lg flex items-center justify-center mx-auto mb-6">
-                <svg class="w-8 h-8 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
-                </svg>
-              </div>
-              <h3 class="text-xl font-semibold text-dark-800 mb-4">研究合作機會</h3>
-              <p class="text-dark-700">參與協會研究專案，與學術界和產業界合作</p>
-            </div>
-
-            <div class="bg-white rounded-xl shadow-lg p-8 text-center">
-              <div class="w-16 h-16 bg-primary-100 rounded-lg flex items-center justify-center mx-auto mb-6">
-                <svg class="w-8 h-8 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-              </div>
-              <h3 class="text-xl font-semibold text-dark-800 mb-4">專業認證支援</h3>
-              <p class="text-dark-700">完成課程將可取得業界認可的專業證書</p>
-            </div>
-          </div>
+    <!-- Membership fees, application process and official social links -->
+    <section id="membership" class="py-16 bg-cream-50" aria-labelledby="membership-heading">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center mb-12">
+          <p class="text-sm font-semibold tracking-[0.18em] text-primary-700 uppercase mb-3">Membership</p>
+          <h2 id="membership-heading" class="text-3xl md:text-4xl font-bold text-dark-800 mb-4">會員費用與加入方式</h2>
+          <p class="text-lg text-dark-700 leading-relaxed">
+            一次查看各類會員的入會費與常年會費、入會繳費流程，以及協會官方社群。
+          </p>
         </div>
-      </div>
-    </section>
 
-    <!-- Membership Types -->
-    <section class="py-16 bg-cream-50">
-      <div class="container mx-auto px-4">
-        <div class="max-w-6xl mx-auto">
-          <h2 class="text-3xl font-bold text-dark-800 mb-12 text-center">會員類型</h2>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <!-- Individual Membership -->
-            <div class="bg-white rounded-xl shadow-lg p-8">
-              <h3 class="text-2xl font-bold text-dark-800 mb-4">個人會員</h3>
-              <div class="text-3xl font-bold text-primary-600 mb-6">
-                NT$ 1,000
-                <span class="text-lg font-normal text-dark-700">/年</span>
+        <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] gap-8 items-start">
+          <!-- Fees -->
+          <div class="space-y-5">
+            <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <h3 class="text-2xl font-bold text-dark-800">會員費用</h3>
+                <p class="mt-1 text-sm text-dark-600">費用與繳納時間依會員類別及協會章程而定。</p>
               </div>
-              <ul class="space-y-3 mb-8">
-                <li class="flex items-start">
-                  <svg class="w-5 h-5 text-green-500 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                  </svg>
-                  <span class="text-dark-700">課程 9 折優惠</span>
-                </li>
-                <li class="flex items-start">
-                  <svg class="w-5 h-5 text-green-500 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                  </svg>
-                  <span class="text-dark-700">活動優先參加</span>
-                </li>
-                <li class="flex items-start">
-                  <svg class="w-5 h-5 text-green-500 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                  </svg>
-                  <span class="text-dark-700">專業社群參與</span>
-                </li>
-              </ul>
-              <p class="text-sm text-dark-700 mb-6">適合個人學習者、研究生、工程師</p>
-            </div>
-
-            <!-- Corporate Membership -->
-            <div class="bg-white rounded-xl shadow-lg p-8">
-              <h3 class="text-2xl font-bold text-dark-800 mb-4">企業會員</h3>
-              <div class="text-3xl font-bold text-primary-600 mb-6">
-                NT$ 2,000
-                <span class="text-lg font-normal text-dark-700">/年</span>
-              </div>
-              <ul class="space-y-3 mb-8">
-                <li class="flex items-start">
-                  <svg class="w-5 h-5 text-green-500 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                  </svg>
-                  <span class="text-dark-700">企業培訓優惠</span>
-                </li>
-                <li class="flex items-start">
-                  <svg class="w-5 h-5 text-green-500 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                  </svg>
-                  <span class="text-dark-700">研發合作媒合</span>
-                </li>
-                <li class="flex items-start">
-                  <svg class="w-5 h-5 text-green-500 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                  </svg>
-                  <span class="text-dark-700">運算活動曝光</span>
-                </li>
-              </ul>
-              <p class="text-sm text-dark-700 mb-6">適合企業、研究機構、學術單位</p>
-            </div>
-
-            <!-- Student Membership -->
-            <div class="bg-white rounded-xl shadow-lg p-8">
-              <h3 class="text-2xl font-bold text-dark-800 mb-4">學生會員</h3>
-              <div class="text-3xl font-bold text-primary-600 mb-6">
-                NT$ 500
-                <span class="text-lg font-normal text-dark-700">/年</span>
-              </div>
-              <ul class="space-y-3 mb-8">
-                <li class="flex items-start">
-                  <svg class="w-5 h-5 text-green-500 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                  </svg>
-                  <span class="text-dark-700">課程 9 折優惠</span>
-                </li>
-                <li class="flex items-start">
-                  <svg class="w-5 h-5 text-green-500 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                  </svg>
-                  <span class="text-dark-700">活動優先參加</span>
-                </li>
-                <li class="flex items-start">
-                  <svg class="w-5 h-5 text-green-500 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                  </svg>
-                  <span class="text-dark-700">專業社群參與</span>
-                </li>
-              </ul>
-              <p class="text-sm text-dark-700 mb-6">適合未滿 18 歲學生（需證明）</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Registration Form -->
-    <section class="py-16">
-      <div class="container mx-auto px-4">
-        <div class="max-w-4xl mx-auto">
-          <div class="text-center mb-12">
-            <h2 class="text-3xl font-bold text-dark-800 mb-6">立即加入</h2>
-            <p class="text-lg text-dark-700">
-              立即填寫表單，馬上啟動您的會員權益！
-            </p>
-          </div>
-
-          <!-- Google Form Embed -->
-          <div class="bg-white rounded-xl shadow-lg p-8">
-            <div class="text-center py-16 bg-cream-50 rounded-lg">
-              <svg class="w-16 h-16 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-              </svg>
-              <h3 class="text-xl font-semibold text-dark-800 mb-2">會員申請表單</h3>
-              <p class="text-dark-700 mb-6">
-                請點擊下方按鈕填寫 Google 表單完成會員申請
-              </p>
-              <a 
-                href="https://forms.gle/aJ1E8Gx3uGuBDFpaA" 
+              <a
+                href={officialLinks.charter}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="bg-primary-600 hover:bg-primary-600 text-white px-8 py-4 rounded-lg font-semibold transition-colors inline-block"
+                class="text-sm font-medium text-primary-700 underline decoration-primary-300 underline-offset-4 hover:text-primary-800"
               >
-                填寫申請表單
+                依據協會章程第 7 條 →
               </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {membershipPlans.map((plan) => (
+                <article class="flex h-full flex-col rounded-2xl border border-brand-border bg-white p-6 shadow-sm">
+                  <div>
+                    <h4 class="text-xl font-bold text-dark-800">{plan.name}</h4>
+                    <p class="mt-1 text-sm leading-relaxed text-dark-600">{plan.audience}</p>
+                  </div>
+
+                  <dl class="mt-5 space-y-3 border-t border-brand-border pt-5 text-sm">
+                    <div class="flex items-baseline justify-between gap-4">
+                      <dt class="text-dark-600">{plan.admissionFeeLabel ?? '入會費'}</dt>
+                      <dd class="text-right font-semibold text-dark-800">{plan.admissionFee}</dd>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-4">
+                      <dt class="text-dark-600">常年會費</dt>
+                      <dd class="text-right text-base font-bold text-primary-700">{plan.annualFee}</dd>
+                    </div>
+                  </dl>
+
+                  <p class="mt-4 text-sm leading-relaxed text-dark-600">{plan.note}</p>
+                </article>
+              ))}
+            </div>
+
+            <div class="rounded-2xl border border-secondary-200 bg-secondary-50 p-6">
+              <h3 class="text-lg font-semibold text-dark-800">{sponsoringMembership.name}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-dark-700">{sponsoringMembership.description}</p>
             </div>
           </div>
 
-          <!-- Contact Information -->
-          <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div class="bg-cream-50 p-6 rounded-xl">
-              <h3 class="text-xl font-semibold text-dark-800 mb-4">聯絡資訊</h3>
-              <div class="space-y-3">
-                <div class="flex items-center">
-                  <svg class="w-5 h-5 text-gray-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                  </svg>
-                  <a href="mailto:contact@twhpcedu.org" class="text-primary-600 hover:text-primary-700 underline">contact@twhpcedu.org</a>
-                </div>
-                <div class="flex items-center">
-                  <svg class="w-5 h-5 text-gray-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <circle cx="12" cy="12" r="9" stroke-width="2"></circle>
-                    <path d="M15 14a3 3 0 01-6 0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
-                    <path d="M9 9h.01M15 9h.01" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
-                  </svg>
-                  <span class="text-dark-700">課程、會員與合作事宜歡迎來信</span>
-                </div>
-              </div>
+          <!-- Process and social links -->
+          <aside class="space-y-6">
+            <div id="process" class="rounded-2xl border border-brand-border bg-white p-6 shadow-sm">
+              <h3 class="text-2xl font-bold text-dark-800">繳費與入會流程</h3>
+              <ol class="mt-6 space-y-5">
+                {membershipSteps.map((step, index) => (
+                  <li class="flex gap-4">
+                    <span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-primary-600 text-sm font-bold text-white" aria-hidden="true">
+                      {index + 1}
+                    </span>
+                    <div>
+                      <h4 class="font-semibold text-dark-800">{step.title}</h4>
+                      <p class="mt-1 text-sm leading-relaxed text-dark-600">{step.description}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+
+              <p class="mt-6 rounded-xl bg-cream-50 p-4 text-sm leading-relaxed text-dark-700">
+                繳費方式及期限請來信
+                <a href={`mailto:${officialLinks.contactEmail}`} class="font-medium text-primary-700 underline underline-offset-2">{officialLinks.contactEmail}</a>
+                向協會確認。
+              </p>
+
+              <a
+                href={officialLinks.membershipApplication}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-5 inline-flex w-full items-center justify-center rounded-xl bg-primary-600 px-6 py-4 font-semibold text-white transition-colors hover:bg-primary-700"
+              >
+                填寫入會申請表
+              </a>
+              <p class="mt-2 text-center text-xs text-dark-500">將開啟 Google 表單</p>
             </div>
 
-            <div class="bg-cream-50 p-6 rounded-xl">
-              <h3 class="text-xl font-semibold text-dark-800 mb-4">申請流程</h3>
-              <ol class="space-y-2 text-dark-700">
-                <li class="flex items-start">
-                  <span class="bg-primary-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-semibold mr-3 mt-0.5">1</span>
-                  填寫線上表單
-                </li>
-                <li class="flex items-start">
-                  <span class="bg-primary-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-semibold mr-3 mt-0.5">2</span>
-                  審核申請資料
-                </li>
-                <li class="flex items-start">
-                  <span class="bg-primary-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-semibold mr-3 mt-0.5">3</span>
-                  繳交會員費用
-                </li>
-                <li class="flex items-start">
-                  <span class="bg-primary-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-semibold mr-3 mt-0.5">4</span>
-                  正式成為會員
-                </li>
-              </ol>
+            <div id="social" class="rounded-2xl bg-secondary-800 p-6 text-white shadow-sm">
+              <h3 class="text-xl font-bold">追蹤協會社群</h3>
+              <p class="mt-2 text-sm leading-relaxed text-secondary-100">掌握協會的課程、活動與公開消息。</p>
+
+              <div class="mt-5 flex flex-wrap gap-3">
+                {officialLinks.social.map((social) => (
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.ariaLabel}
+                    class="inline-flex items-center gap-2 rounded-lg bg-white/10 px-4 py-2.5 font-medium text-white transition-colors hover:bg-white/20"
+                  >
+                    {social.label === 'Instagram' ? (
+                      <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18" rx="5" stroke-width="2"></rect>
+                        <circle cx="12" cy="12" r="4" stroke-width="2"></circle>
+                        <circle cx="17.5" cy="6.5" r="0.75" fill="currentColor" stroke="none"></circle>
+                      </svg>
+                    ) : (
+                      <span aria-hidden="true" class="flex h-5 w-5 items-center justify-center rounded-full border border-current text-xs font-semibold">@</span>
+                    )}
+                    <span>{social.label}</span>
+                  </a>
+                ))}
+              </div>
+
+              <div class="mt-5 border-t border-white/20 pt-4 text-sm">
+                <span class="text-secondary-100">協會聯絡信箱</span>
+                <a href={`mailto:${officialLinks.contactEmail}`} class="mt-1 block font-medium text-primary-100 underline underline-offset-4 hover:text-white">
+                  {officialLinks.contactEmail}
+                </a>
+              </div>
             </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Membership Benefits -->
+    <section class="py-16 bg-white" aria-labelledby="benefits-heading">
+      <div class="container mx-auto px-4">
+        <div class="max-w-6xl mx-auto">
+          <h2 id="benefits-heading" class="text-3xl font-bold text-dark-800 mb-4 text-center">會員權益</h2>
+          <p class="text-center text-dark-700 mb-12">成為會員，參與課程、活動、研究專案與專業社群。</p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {membershipBenefits.map((benefit) => (
+              <div class="bg-white rounded-xl border border-brand-border shadow-lg p-8 text-center">
+                <div class="w-16 h-16 bg-primary-100 rounded-lg flex items-center justify-center mx-auto mb-6">
+                  <svg class="w-8 h-8 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                  </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-dark-800 mb-4">{benefit.title}</h3>
+                <p class="text-dark-700">{benefit.description}</p>
+              </div>
+            ))}
           </div>
         </div>
       </div>

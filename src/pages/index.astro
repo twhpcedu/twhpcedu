@@ -3,12 +3,14 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { getCollection } from 'astro:content';
+import { confirmedPartners } from '../data/partners';
 
 // Get latest news articles (3 most recent)
 const allNews = await getCollection('news', ({ data }) => !data.draft);
 const latestNews = allNews
   .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
   .slice(0, 3);
+const latestPublishedDate = latestNews[0]?.data.pubDate;
 
 // Format date function
 function formatDate(date: Date): string {
@@ -101,14 +103,23 @@ function formatDate(date: Date): string {
       </div>
     </section>
 
-    <!-- Latest News Section -->
-    <section class="py-16 bg-white">
+    <!-- Association News Section -->
+    <section class="py-16 bg-white" aria-labelledby="association-news-heading">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-12">
-          <h2 class="text-3xl md:text-4xl font-bold text-dark-800 mb-4">最新消息</h2>
+          <h2 id="association-news-heading" class="text-3xl md:text-4xl font-bold text-dark-800 mb-4">協會消息</h2>
           <p class="text-xl text-dark-700 max-w-3xl mx-auto">
-            掌握協會最新動態、活動資訊與技術發展
+            瀏覽協會已發布的消息與資訊
           </p>
+        </div>
+
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-2 text-sm text-dark-600">
+          <span>目前公開 {allNews.length} 則消息，依發布日期由新到舊排列</span>
+          {latestPublishedDate && (
+            <span>
+              最近發布：<time datetime={latestPublishedDate.toISOString().slice(0, 10)}>{formatDate(latestPublishedDate)}</time>
+            </span>
+          )}
         </div>
         
         <div class="grid md:grid-cols-3 gap-8 mb-12">
@@ -126,7 +137,9 @@ function formatDate(date: Date): string {
                   <span class="bg-primary-100 text-primary-800 px-3 py-1 rounded-full text-sm font-medium capitalize">
                     {article.data.category}
                   </span>
-                  <span class="text-gray-500 text-sm ml-auto">{formatDate(article.data.pubDate)}</span>
+                  <span class="text-gray-500 text-sm ml-auto">
+                    <time datetime={article.data.pubDate.toISOString().slice(0, 10)}>{formatDate(article.data.pubDate)}</time>
+                  </span>
                 </div>
                 <h3 class="text-xl font-bold text-dark-800 mb-3">
                   <a href={`/news/${article.id}`} class="hover:text-primary-600 transition-colors">
@@ -159,36 +172,33 @@ function formatDate(date: Date): string {
       </div>
     </section>
 
-    <!-- Partners Section (hidden) -->
-    <section class="hidden py-16 bg-cream-50">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-12">
-          <h2 class="text-3xl md:text-4xl font-bold text-dark-800 mb-6">合作夥伴</h2>
-          <p class="text-xl text-dark-700 max-w-3xl mx-auto">
-            與我們攜手推動高效能運算教育發展的重要夥伴
-          </p>
-        </div>
-        
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
-          <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow text-center">
-            <div class="text-2xl font-bold text-secondary-600 mb-2">學術機構</div>
-            <p class="text-dark-700 text-sm">頂尖大學合作</p>
+    <!-- Partners Section: rendered only when a current, verified partner list exists. -->
+    {confirmedPartners.length > 0 && (
+      <section class="py-16 bg-cream-50" aria-labelledby="partners-heading">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-12">
+            <h2 id="partners-heading" class="text-3xl md:text-4xl font-bold text-dark-800 mb-6">合作夥伴</h2>
+            <p class="text-xl text-dark-700 max-w-3xl mx-auto">
+              與我們攜手推動高效能運算教育發展的重要夥伴
+            </p>
           </div>
-          <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow text-center">
-            <div class="text-2xl font-bold text-secondary-600 mb-2">產業夥伴</div>
-            <p class="text-dark-700 text-sm">科技公司協作</p>
-          </div>
-          <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow text-center">
-            <div class="text-2xl font-bold text-secondary-600 mb-2">研究機構</div>
-            <p class="text-dark-700 text-sm">專業研究單位</p>
-          </div>
-          <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow text-center">
-            <div class="text-2xl font-bold text-secondary-600 mb-2">國際組織</div>
-            <p class="text-dark-700 text-sm">全球網絡連結</p>
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {confirmedPartners.map((partner) => (
+              <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                {partner.href ? (
+                  <a href={partner.href} target="_blank" rel="noopener noreferrer" class="text-xl font-bold text-secondary-700 hover:text-primary-600 transition-colors">
+                    {partner.name}
+                  </a>
+                ) : (
+                  <span class="text-xl font-bold text-secondary-700">{partner.name}</span>
+                )}
+              </div>
+            ))}
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    )}
 
     <!-- Call to Action Section -->
     <section class="py-16 bg-secondary-500 text-white">
